@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casher Calculator</title>
+    <style>
+    
+
+    #Checkout, #Admin, #recipt{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        padding: 16px;
+        background-color: gray;
+        margin: 2px;
+    }
+
+    #Calculator{
+        display: flex;
+    }
+        
+    </style>
+</head>
+<body>
+<div id="Calculator">
+    <div id="Admin">
+        <h1>Admin</h1>
+
+        <p>Add a New Product</p>
+        <input type="text">
+        <Button>Add Product</Button>
+
+        <p>Select a product then add a price</p>
+        <select>
+            <option value="option1">Grape</option>
+            <option value="option2">Orange</option>
+            <option value="option3">Pear</option>
+        </select>
+        <input type="text">
+        <button>Add Price</button>
+    </div>
+
+    <div id="Checkout">
+        <h1>Checkout</h1>
+        <button>New Transaction</button>
+
+        <p>Select a product type and the number of units</p>
+        <select>
+            <option value="option1">Grape $4/unit</option>
+            <option value="option2">Orange $3/unit</option>
+            <option value="option3">Pear $2/unit</option>
+        </select>
+
+        <input type="text">
+        <button>Add to cart</button>
+
+    
+    </div>
+
+    <div id="recipt">
+        <h1>Recipt</h1>
+    </div>
+</div>
+
+</body>
+</html>
