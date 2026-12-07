@@ -4,24 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casher Calculator</title>
-    <style>
-    
-
-    #Checkout, #Admin, #recipt{
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        padding: 16px;
-        background-color: gray;
-        margin: 2px;
-    }
-
-    #Calculator{
-        display: flex;
-    }
-        
-    </style>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js"></script>
 </head>
 <body>
 <div id="Calculator">
@@ -29,7 +13,7 @@
         <h1>Admin</h1>
 
         <p>Add a New Product</p>
-        <input type="text">
+        <input type="text" placeholder="Product Name">
         <Button>Add Product</Button>
 
         <p>Select a product then add a price</p>
@@ -38,7 +22,7 @@
             <option value="option2">Orange</option>
             <option value="option3">Pear</option>
         </select>
-        <input type="text">
+        <input type="text" placeholder="Price">
         <button>Add Price</button>
     </div>
 
@@ -53,7 +37,7 @@
             <option value="option3">Pear $2/unit</option>
         </select>
 
-        <input type="text">
+        <input type="text" placeholder="Units">
         <button>Add to cart</button>
 
     
@@ -62,6 +46,7 @@
     <div id="recipt">
         <h1>Recipt</h1>
     </div>
+    <h3></h3>
 </div>
 
 </body>
