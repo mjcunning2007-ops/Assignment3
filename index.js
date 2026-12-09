@@ -60,3 +60,42 @@ function setPrice() {
     renderproducts();
     $("price").value = ""
 }
+
+function newTransaction() {
+    cart = []
+    paid = false
+    $("unit").value = ""
+    $("checkout_select").value = ""
+    $("recipt").replaceChildren()
+}
+
+function addToCart() {
+    const index = $("checkout_Select").value
+    const units = Number($("unit").value)
+
+    const item = cart.find((i) => i.name === name && i.price === price)
+    const inCart = cart
+        .filter((i) => i.name === name)
+        .reduce((sum, i) => sum + i.units, 0)
+    
+        if (item) {
+            item.units += units
+        }
+        else {
+            cart.push({name, price, units})
+        }
+
+        $("units").value = ""
+}
+
+function addrow(parent, values, cellType = "td"){
+    const row = parent.insertRow()
+    values.forEach((value) =>{
+        const cell = document.createElement(celltype)
+        cell.textContent = value
+        row.appendChild(cell)
+
+    })
+    return row
+}
+
