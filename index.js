@@ -51,3 +51,12 @@ function addProduct() {
     $("admin_select").value = products.length - 1
     $("new_name").value = ""
 }
+
+function setPrice() {
+    const index = $("admin_select").value;
+    const price = Math.round(Number($("price").value) * 100)
+
+    products[index].price = price;
+    renderproducts();
+    $("price").value = ""
+}
