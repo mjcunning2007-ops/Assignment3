@@ -29,10 +29,10 @@
         background-color: #aaa;
         border: 1px solid #333;
         cursor: pointer;
+        margin: 2px;
     }
 
     input, select{
         height: 28px;
         margin: 2px;
     }
-    

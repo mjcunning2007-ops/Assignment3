@@ -13,39 +13,42 @@
         <h1 class="MainTitle">Admin</h1>
 
         <p>Add a New Product</p>
-        <input type="text" placeholder="Product Name">
-        <Button>Add Product</Button>
+        <input type="text" id="new_name" placeholder="Product Name">
+        <Button id="add_product">Add Product</Button>
 
         <p>Select a product then add a price</p>
-        <select>
+        <select id="admin_select">
             <option value="option1">Grape</option>
             <option value="option2">Orange</option>
             <option value="option3">Pear</option>
         </select>
-        <input type="text" placeholder="Price">
-        <button>Add Price</button>
+        <input type="text" id="price" placeholder="Price">
+        <button id="set_price">Add Price</button>
     </div>
 
     <div id="Checkout">
         <h1 class="MainTitle">Checkout</h1>
-        <button>New Transaction</button>
+        <button id="new_transaction">New Transaction</button>
 
         <p>Select a product type and the number of units</p>
-        <select>
+        <select id="checkout_select">
             <option value="option1">Grape $4/unit</option>
             <option value="option2">Orange $3/unit</option>
             <option value="option3">Pear $2/unit</option>
         </select>
 
-        <input type="text" placeholder="Units">
-        <button>Add to cart</button>
+        <div id="keypad"></div>
+
+        <input type="text" id="unit" placeholder="Units">
+        <button id="add_to_cart">Add to cart</button>
+        <button id="pay">Pay</button>
 
     
     </div>
 
     <div id="recipt">
         <h1 class="MainTitle">Recipt</h1>
-        <h3></h3>
+        <div id="recipt"></div>
     </div>
     
 </div>
