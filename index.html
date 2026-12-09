@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casher Calculator</title>
     <link rel="stylesheet" href="index.css">
-    <script src="index.js"></script>
+    
 </head>
 <body>
+<script src="index.js" defer></script>    
 <div id="Calculator">
     <div id="Admin">
         <h1 class="MainTitle">Admin</h1>
@@ -37,9 +38,10 @@
             <option value="option3">Pear $2/unit</option>
         </select>
 
+        <input type="text" id="unit" placeholder="Units">
+
         <div id="keypad"></div>
 
-        <input type="text" id="unit" placeholder="Units">
         <button id="add_to_cart">Add to cart</button>
         <button id="pay">Pay</button>
 
@@ -48,7 +50,7 @@
 
     <div id="recipt">
         <h1 class="MainTitle">Recipt</h1>
-        <div id="recipt"></div>
+        <div id="reciptmain"></div>
     </div>
     
 </div>
