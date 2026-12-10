@@ -1,3 +1,7 @@
+    * {
+        box-sizing: border-box;
+    }
+
     #Checkout, #Admin, #recipt{
         flex: 1;
         display: flex;

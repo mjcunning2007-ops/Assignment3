@@ -29,7 +29,7 @@ function renderproducts() {
 
         products.forEach((product, index) =>{
             const price = product.price === null ? "no price" : money(product.price)
-            select.addEventListener(new Option(`${product.name} (${price})`, index))
+            select.add(new Option(`${product.name} (${price})`, index))
         })
         select.value = previous
     })
@@ -42,7 +42,7 @@ function addProduct() {
         return
     }
 
-    if (products.some((p) => p.name.tolowerCase() === name.tolowerCase())) {
+    if (products.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
         return
     }
 
@@ -56,6 +56,13 @@ function setPrice() {
     const index = $("admin_select").value;
     const price = Math.round(Number($("price").value) * 100)
 
+    if (index === "") {
+        return
+    } 
+    if(!Number.isFinite(price) || price <= 0){
+        return
+    }
+
     products[index].price = price;
     renderproducts();
     $("price").value = ""
@@ -66,32 +73,38 @@ function newTransaction() {
     paid = false
     $("unit").value = ""
     $("checkout_select").value = ""
-    $("recipt").replaceChildren()
+    $("reciptmain").replaceChildren()
 }
 
 function addToCart() {
-    const index = $("checkout_Select").value
+    const index = $("checkout_select").value
     const units = Number($("unit").value)
 
+    if (paid || index === "") {
+        return
+    }
+
+    const {name,price} = products[index]
+
+    if (price === null || !Number.isInteger(units) || units <= 0 || units > 9){
+        return  
+    }
+
     const item = cart.find((i) => i.name === name && i.price === price)
-    const inCart = cart
-        .filter((i) => i.name === name)
-        .reduce((sum, i) => sum + i.units, 0)
     
         if (item) {
             item.units += units
-        }
-        else {
+        } else {
             cart.push({name, price, units})
         }
 
-        $("units").value = ""
+        $("unit").value = ""
 }
 
-function addrow(parent, values, cellType = "td"){
+function addRow(parent, values, cellType = "td"){
     const row = parent.insertRow()
     values.forEach((value) =>{
-        const cell = document.createElement(celltype)
+        const cell = document.createElement(cellType)
         cell.textContent = value
         row.appendChild(cell)
 
@@ -99,3 +112,55 @@ function addrow(parent, values, cellType = "td"){
     return row
 }
 
+function pay(){
+
+if (paid || cart.length === 0) {
+        return
+    }
+
+    const amount = (cents) => (cents / 100).toFixed(2)
+    const now = new Date()
+
+    const date = now.toLocaleDateString()
+    const time = now.toLocaleDateString()
+
+    const table = document.createElement("table")
+    const body = table.createTBody()
+
+    // a row that stretches across all 4 columns
+    const fullRow = (text) => {
+        const row = addRow(body, [text])
+        row.cells[0].colSpan = 4
+        row.className = "full"
+    }
+
+    fullRow("Date: " + date)
+    fullRow("Time: " + time)
+
+    addRow(body, ["Product", "$/unit", "Unit(s)", "Price"], "th")
+
+    let subtotal = 0
+    
+    cart.forEach(({name, price, units}) => {
+        const total = price * units
+        subtotal += total
+        addRow(body, [name, amount(price), units, amount(total)])
+    })
+
+    const tax = Math.round(subtotal * Tax_Rate)
+
+    fullRow("Sub-total: " + amount(subtotal))
+    fullRow("Tax (5%): " + amount(tax))
+    fullRow("Grand Total: " + amount(subtotal + tax))
+
+    $("reciptmain").replaceChildren(table)
+    paid = true
+}   
+
+$("add_product").addEventListener("click", addProduct);
+$("set_price").addEventListener("click", setPrice);
+$("new_transaction").addEventListener("click", newTransaction);
+$("add_to_cart").addEventListener("click", addToCart);
+$("pay").addEventListener("click", pay);
+
+renderproducts();
